@@ -98,6 +98,13 @@ bool IsValidPawnMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor 
 bool IsInBoard(int row, int col);
 bool IsInPalace(int row, int col, PieceColor color);
 int CountPiecesBetween(int row1, int col1, int row2, int col2);
+bool IsBasicKingMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
+bool IsBasicAdvisorMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
+bool IsBasicBishopMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
+bool IsBasicKnightMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
+bool IsBasicRookMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
+bool IsBasicCannonMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
+bool IsBasicPawnMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
 bool IsKingInCheck(PieceColor color);
 bool WillKingBeInCheck(int fromRow, int fromCol, int toRow, int toCol, PieceColor color);
 void GetAllValidMoves(PieceColor color, std::vector<Move>& moves);
@@ -286,7 +293,7 @@ int CountPiecesBetween(int row1, int col1, int row2, int col2)
     return count;
 }
 
-bool IsValidKingMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+bool IsBasicKingMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
 {
     if (!IsInPalace(toRow, toCol, color))
         return false;
@@ -299,10 +306,7 @@ bool IsValidKingMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor 
         Piece& target = g_gameState.board[toRow][toCol];
         if (target.type == NONE || target.color != color)
         {
-            if (target.type == NONE || target.type != KING)
-            {
-                return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
-            }
+            return true;
         }
     }
 
@@ -317,7 +321,7 @@ bool IsValidKingMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor 
     return false;
 }
 
-bool IsValidAdvisorMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+bool IsBasicAdvisorMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
 {
     if (!IsInPalace(toRow, toCol, color))
         return false;
@@ -330,14 +334,14 @@ bool IsValidAdvisorMove(int fromRow, int fromCol, int toRow, int toCol, PieceCol
         Piece& target = g_gameState.board[toRow][toCol];
         if (target.type == NONE || target.color != color)
         {
-            return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
+            return true;
         }
     }
 
     return false;
 }
 
-bool IsValidBishopMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+bool IsBasicBishopMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
 {
     int rowDiff = toRow - fromRow;
     int colDiff = toCol - fromCol;
@@ -359,13 +363,13 @@ bool IsValidBishopMove(int fromRow, int fromCol, int toRow, int toCol, PieceColo
     Piece& target = g_gameState.board[toRow][toCol];
     if (target.type == NONE || target.color != color)
     {
-        return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
+        return true;
     }
 
     return false;
 }
 
-bool IsValidKnightMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+bool IsBasicKnightMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
 {
     int rowDiff = abs(toRow - fromRow);
     int colDiff = abs(toCol - fromCol);
@@ -389,13 +393,13 @@ bool IsValidKnightMove(int fromRow, int fromCol, int toRow, int toCol, PieceColo
     Piece& target = g_gameState.board[toRow][toCol];
     if (target.type == NONE || target.color != color)
     {
-        return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
+        return true;
     }
 
     return false;
 }
 
-bool IsValidRookMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+bool IsBasicRookMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
 {
     if (fromRow != toRow && fromCol != toCol)
         return false;
@@ -406,13 +410,13 @@ bool IsValidRookMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor 
     Piece& target = g_gameState.board[toRow][toCol];
     if (target.type == NONE || target.color != color)
     {
-        return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
+        return true;
     }
 
     return false;
 }
 
-bool IsValidCannonMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+bool IsBasicCannonMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
 {
     if (fromRow != toRow && fromCol != toCol)
         return false;
@@ -424,21 +428,21 @@ bool IsValidCannonMove(int fromRow, int fromCol, int toRow, int toCol, PieceColo
     {
         if (piecesBetween == 0)
         {
-            return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
+            return true;
         }
     }
     else if (target.color != color)
     {
         if (piecesBetween == 1)
         {
-            return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
+            return true;
         }
     }
 
     return false;
 }
 
-bool IsValidPawnMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+bool IsBasicPawnMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
 {
     int rowDiff = toRow - fromRow;
     int colDiff = abs(toCol - fromCol);
@@ -470,10 +474,45 @@ bool IsValidPawnMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor 
     {
         if (target.type == NONE && colDiff == 1)
             return false;
-        return !WillKingBeInCheck(fromRow, fromCol, toRow, toCol, color);
+        return true;
     }
 
     return false;
+}
+
+bool IsValidKingMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+{
+    return IsBasicKingMove(fromRow, fromCol, toRow, toCol, color);
+}
+
+bool IsValidAdvisorMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+{
+    return IsBasicAdvisorMove(fromRow, fromCol, toRow, toCol, color);
+}
+
+bool IsValidBishopMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+{
+    return IsBasicBishopMove(fromRow, fromCol, toRow, toCol, color);
+}
+
+bool IsValidKnightMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+{
+    return IsBasicKnightMove(fromRow, fromCol, toRow, toCol, color);
+}
+
+bool IsValidRookMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+{
+    return IsBasicRookMove(fromRow, fromCol, toRow, toCol, color);
+}
+
+bool IsValidCannonMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+{
+    return IsBasicCannonMove(fromRow, fromCol, toRow, toCol, color);
+}
+
+bool IsValidPawnMove(int fromRow, int fromCol, int toRow, int toCol, PieceColor color)
+{
+    return IsBasicPawnMove(fromRow, fromCol, toRow, toCol, color);
 }
 
 bool IsValidMove(int fromRow, int fromCol, int toRow, int toCol, PieceType type, PieceColor color)
@@ -526,38 +565,82 @@ bool IsKingInCheck(PieceColor color)
             Piece& piece = g_gameState.board[r][c];
             if (piece.type != NONE && piece.color != color)
             {
-                Piece originalTo = g_gameState.board[kingRow][kingCol];
-                Piece originalFrom = g_gameState.board[r][c];
-
-                g_gameState.board[kingRow][kingCol] = piece;
-                g_gameState.board[r][c] = Piece();
-
                 bool canCapture = false;
-                switch (originalFrom.type)
+
+                Piece originalKing = g_gameState.board[kingRow][kingCol];
+                Piece originalTarget = g_gameState.board[kingRow][kingCol];
+                g_gameState.board[kingRow][kingCol] = Piece();
+
+                switch (piece.type)
                 {
                 case KING:
-                    canCapture = (c == kingCol && CountPiecesBetween(r, c, kingRow, kingCol) == 0);
+                    if (c == kingCol && CountPiecesBetween(r, c, kingRow, kingCol) == 0)
+                        canCapture = true;
                     break;
                 case ROOK:
-                    canCapture = IsValidRookMove(r, c, kingRow, kingCol, originalFrom.color);
-                    break;
-                case CANNON:
+                    if (r == kingRow || c == kingCol)
                     {
-                        int piecesBetween = CountPiecesBetween(r, c, kingRow, kingCol);
-                        if ((r == kingRow || c == kingCol) && piecesBetween == 1)
+                        if (CountPiecesBetween(r, c, kingRow, kingCol) == 0)
                             canCapture = true;
                     }
                     break;
+                case CANNON:
+                    {
+                        if (r == kingRow || c == kingCol)
+                        {
+                            int piecesBetween = CountPiecesBetween(r, c, kingRow, kingCol);
+                            if (piecesBetween == 1)
+                                canCapture = true;
+                        }
+                    }
+                    break;
                 case KNIGHT:
-                    canCapture = IsValidKnightMove(r, c, kingRow, kingCol, originalFrom.color);
+                    {
+                        int rowDiff = abs(kingRow - r);
+                        int colDiff = abs(kingCol - c);
+                        if ((rowDiff == 2 && colDiff == 1) || (rowDiff == 1 && colDiff == 2))
+                        {
+                            if (rowDiff == 2)
+                            {
+                                int midRow = r + (kingRow - r) / 2;
+                                if (g_gameState.board[midRow][c].type == NONE)
+                                    canCapture = true;
+                            }
+                            else
+                            {
+                                int midCol = c + (kingCol - c) / 2;
+                                if (g_gameState.board[r][midCol].type == NONE)
+                                    canCapture = true;
+                            }
+                        }
+                    }
                     break;
                 case PAWN:
-                    canCapture = IsValidPawnMove(r, c, kingRow, kingCol, originalFrom.color);
+                    {
+                        int rowDiff = kingRow - r;
+                        int colDiff = abs(kingCol - c);
+
+                        if (piece.color == RED)
+                        {
+                            if (rowDiff < 0 && abs(rowDiff) == 1)
+                            {
+                                if (colDiff == 0 || (colDiff == 1 && r <= 4))
+                                    canCapture = true;
+                            }
+                        }
+                        else
+                        {
+                            if (rowDiff > 0 && rowDiff == 1)
+                            {
+                                if (colDiff == 0 || (colDiff == 1 && r >= 5))
+                                    canCapture = true;
+                            }
+                        }
+                    }
                     break;
                 }
 
-                g_gameState.board[r][c] = originalFrom;
-                g_gameState.board[kingRow][kingCol] = originalTo;
+                g_gameState.board[kingRow][kingCol] = originalKing;
 
                 if (canCapture)
                     return true;
