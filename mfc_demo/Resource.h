@@ -9,6 +9,11 @@
 #define IDD_ABOUTBOX			103
 #define IDM_ABOUT				104
 #define IDM_EXIT				105
+
+#define IDM_GAME_START			200
+#define IDM_GAME_CONFIG			201
+#define IDM_MODE_TWO_PLAYERS	202
+#define IDM_MODE_AI				203
 #define IDI_MFCDEMO			107
 #define IDI_SMALL				108
 #define IDC_MFCDEMO			109
